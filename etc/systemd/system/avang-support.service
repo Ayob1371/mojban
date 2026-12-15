@@ -1,0 +1,15 @@
+[Unit]
+Description=Mojban Support & Ticket Service
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/avang-support
+Environment=SUPPORT_PORT=8090
+Environment=SUPPORT_DB=/opt/avang/data/app.db
+Environment=AVANG_SECRET=REDACTED
+ExecStart=/usr/bin/python3 /opt/avang-support/support_server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

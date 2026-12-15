@@ -1,0 +1,13 @@
+[Unit]
+Description=Autocard — auto-confirm card-to-card wallet topups (SMS hook) for mojban.ir
+After=network.target avang-web.service
+
+[Service]
+WorkingDirectory=/opt/avang/autocard
+ExecStart=/usr/bin/python3 /opt/avang/autocard/autocard.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

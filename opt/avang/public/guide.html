@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موج‌بان — راهنمای اتصال صفر تا صد (اندروید، آیفون، ویندوز)</title>
+<meta name="description" content="راهنمای گام‌به‌گام اتصال به اشتراک موج‌بان در اندروید، آیفون و ویندوز؛ گرفتن لینک ساب، نصب اپلیکیشن (v2rayNG، V2Box، Hiddify و…)، تمدید اشتراک و حل مشکلات رایج اتصال.">
+<link rel="canonical" href="https://mojban.ir/guide.html">
+<meta property="og:site_name" content="موج‌بان">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="راهنمای اتصال صفر تا صد | موج‌بان">
+<meta property="og:description" content="از گرفتن لینک اشتراک تا اولین اتصال در اندروید، آیفون و ویندوز — فقط حدود ۳ دقیقه.">
+<meta property="og:url" content="https://mojban.ir/guide.html">
+<meta property="og:image" content="https://mojban.ir/og-image.png">
+<style>
+:root{--bg:#070b18;--card:#0d1226;--line:rgba(255,255,255,.09);--cy:#67e8f9;--fu:#e879f9;--tx:#e7ecf7;--dim:rgba(231,236,247,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:"Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+header{padding:28px 16px 6px;text-align:center}
+header .brand{font-size:13px;letter-spacing:1px;color:var(--cy);opacity:.85}
+header h1{font-size:clamp(22px,4vw,32px);font-weight:900;margin-top:6px;background:linear-gradient(90deg,#67e8f9,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--dim);font-size:13px;margin-top:6px}
+.badge{display:inline-block;background:rgba(103,232,249,.08);border:1px solid rgba(103,232,249,.25);color:var(--cy);border-radius:999px;padding:2px 12px;font-size:11px;font-weight:700;margin-top:10px}
+h2{font-size:19px;font-weight:800;margin:34px 0 14px;display:flex;align-items:center;gap:8px}
+h2 .n{background:linear-gradient(135deg,#0891b2,#7c3aed);color:#fff;width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+ol.steps{counter-reset:s;list-style:none}
+ol.steps li{position:relative;padding:10px 44px 10px 0;counter-increment:s;border-bottom:1px dashed var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:26px;height:26px;border-radius:8px;background:rgba(103,232,249,.12);border:1px solid rgba(103,232,249,.3);color:var(--cy);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+b.hl{color:var(--cy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.app h3{font-size:15.5px;font-weight:800}
+.app .tag{font-size:10.5px;color:#0d1226;background:linear-gradient(90deg,#67e8f9,#a78bfa);border-radius:999px;padding:1px 9px;font-weight:800;margin-right:6px;vertical-align:2px}
+.app p{font-size:12.5px;color:var(--dim);margin:7px 0 10px}
+.app a.btn{display:inline-block;text-decoration:none;font-size:12.5px;font-weight:700;color:#05202b;background:linear-gradient(90deg,#67e8f9,#38bdf8);padding:7px 16px;border-radius:10px}
+.app a.btn.ghost{background:transparent;color:var(--cy);border:1px solid rgba(103,232,249,.35)}
+.note{background:rgba(232,121,249,.06);border:1px solid rgba(232,121,249,.22);border-radius:14px;padding:12px 16px;font-size:12.5px;color:#f3d5ff;margin:14px 0}
+.note.cy{background:rgba(103,232,249,.06);border-color:rgba(103,232,249,.22);color:#c8f4fb}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:14px}
+details p{font-size:13px;color:var(--dim);margin-top:8px}
+code{background:rgba(255,255,255,.07);border-radius:6px;padding:1px 7px;font-size:12px;direction:ltr;unicode-bidi:embed}
+a.top{color:var(--cy);text-decoration:none}
+footer{text-align:center;color:rgba(231,236,247,.35);font-size:11.5px;padding:26px 0 10px}
+@media(max-width:520px){ol.steps li{padding-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MOJBAN · موج‌بان</div>
+  <h1>راهنمای اتصال صفر تا صد</h1>
+  <p>از دریافت لینک تا اولین اتصال — حدود ۳ دقیقه</p>
+  <span class="badge">اندروید · آیفون · ویندوز</span>
+</header>
+<div class="wrap">
+
+<h2><span class="n">۱</span>اول لینک اشتراک را بردار</h2>
+<div class="card">
+<ol class="steps">
+<li>در سایت وارد حساب شو و برو به <b class="hl">پیشخوان</b>.</li>
+<li>روی <b class="hl">«کپی لینک»</b> اشتراک فعال بزن (یا QR را با اپ اسکن کن).</li>
+<li>همین! یک <b class="hl">لینک ساب</b> همیشه‌سبز داری؛ هر وقت پلن تمدید شود، فقط در اپ <b class="hl">Update Subscription</b> را بزن — لینک عوض نمی‌شود.</li>
+</ol>
+</div>
+<div class="note cy">💡 ساب بهتر از تک‌لینک است: با ساب، تغییرات سرورها خودکار وارد اپ می‌شود و لازم نیست کانفیگ جدید import کنی. تک‌لینک (vless://) فقط وقتی لازم است که اپت ساب پشتیبانی نکند.</div>
+
+<h2><span class="n">۲</span>اندروید</h2>
+<div class="grid">
+<div class="app"><h3>v2rayNG <span class="tag">پیشنهادی</span></h3><p>نصب → بالای صفحه «+» → <b>Import config from clipboard</b> برای تک‌لینک، یا از منوی سه‌خطی → Subscription → «+» لینک ساب را Paste کن → بعد آیکون آپدیت را بزن → روی پروفایل بزن و دکمهٔ گرد پایین = اتصال.</p><a class="btn" href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">دانلود (GitHub)</a></div>
+<div class="app"><h3>NekoBox</h3><p>منو → Groups / Subscription → افزودن لینک ساب → آپدیت. سبک و کم‌مصرف.</p><a class="btn" href="https://github.com/MatsuriDayo/NekoBoxForAndroid/releases" target="_blank" rel="noopener">دانلود (GitHub)</a></div>
+<div class="app"><h3>Hiddify</h3><p>باز کن → «Add Config» → از کلیپ‌بورد یا اسکن QR. رابط فارسی دارد.</p><a class="btn" href="https://github.com/hiddify/hiddify-app/releases" target="_blank" rel="noopener">دانلود (GitHub)</a></div>
+</div>
+<div class="note">📦 در صفحهٔ GitHub، جدیدترین نسخه و فایل <code>arm64-v8a.apk</code> برای اکثر گوشی‌های جدید مناسب است.</div>
+
+<h2><span class="n">۳</span>آیفون / آیپد</h2>
+<div class="grid">
+<div class="app"><h3>V2Box <span class="tag">رایگان</span></h3><p>باز کن → Subscription → + → لینک ساب را بچسبان → ذخیره → بکش پایین تا آپدیت شود → انتخاب سرور → Connect.</p><a class="btn" href="https://apps.apple.com/us/app/v2box/id1586073410" target="_blank" rel="noopener">App Store</a></div>
+<div class="app"><h3>Streisand <span class="tag">رایگان</span></h3><p>Config → + → Import from clipboard (تک‌لینک) یا Subscription برای ساب.</p><a class="btn" href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">App Store</a></div>
+<div class="app"><h3>Shadowrocket <span class="tag">پولی</span></h3><p>نیاز به اپل‌آیدی خارج دارد. Scan QR یا Import از کلیپ‌بورد.</p><a class="btn ghost" href="https://apps.apple.com/us/app/shadowrocket/id932747118" target="_blank" rel="noopener">App Store</a></div>
+</div>
+<div class="note">🍏 اگر لینک App Store باز نشد، نام اپ را داخل App Store جستجو کن.</div>
+
+<h2><span class="n">۴</span>ویندوز</h2>
+<div class="grid">
+<div class="app"><h3>v2rayN <span class="tag">پیشنهادی</span></h3><p>فایل <code>win-x64 SelfContained.zip</code> را باز کن → Subscription Group → افزودن لینک ساب → آپدیت ساب → Ctrl+A و Enter برای تست پینگ → راست‌کلیک روی آیکون کنار ساعت → Set active server.</p><a class="btn" href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">دانلود (GitHub)</a></div>
+<div class="app"><h3>Hiddify for Windows</h3><p>نصب → Paste لینک ساب → Connect. ساده‌ترین گزینه برای تازه‌کارها.</p><a class="btn" href="https://github.com/hiddify/hiddify-app/releases" target="_blank" rel="noopener">دانلود (GitHub)</a></div>
+</div>
+
+<h2><span class="n">۵</span>سؤال‌های پرتکرار</h2>
+<details open><summary>شارژ کیف پول چه زمانی تأیید می‌شود؟</summary><p>کارت‌به‌کارت: <b>خودکار، معمولاً زیر ۲ دقیقه</b> بعد از واریزِ «مبلغ یکتا». هیچ اعلامی لازم نیست — پیامک بانک که برسد خودکار تطبیق داده می‌شود؛ فقط مبلغ یکتا باید دقیق واریز شود.</p></details>
+<details><summary>واحد پول چطوره؟ تومان یا ریال؟</summary><p>همهٔ مبالغ سایت <b>تومان</b> است. مثال: اگر ۵۰۰٬۰۰۰ <b>ریال</b> کارت‌به‌کارت کردی، در فرم ۵۰٬۰۰۰ <b>تومان</b> بنویس (یک صفر کمتر).</p></details>
+<details><summary>اتصال وصل می‌شود ولی اینترنت ندارد</summary><p>سرور دیگر را از لیست انتخاب کن و دوباره وصل شو؛ در اپ گزینهٔ Test/Real delay را بزن و کم‌پینگ‌ترین را بردار. اگر ساب جدید خریدی، در اپ Update Subscription بزن.</p></details>
+<details><summary>درگاه پرداخت باز نمی‌شود</summary><p>درگاه ریالی فقط از IP ایران باز می‌شود — هنگام پرداخت VPN را خاموش کن.</p></details>
+
+<p style="text-align:center;margin-top:26px"><a class="top" href="/">← بازگشت به پنل موج‌بان</a></p>
+<p style="text-align:center;margin-top:8px;font-size:12.5px"><a class="top" href="/plans.html">پلن‌ها و قیمت‌ها</a> · <a class="top" href="/faq.html">سوالات متداول</a></p>
+</div>
+<footer>mojban.ir — موج‌بان · این صفحه همیشه از آدرس <code>mojban.ir/guide.html</code> در دسترس است</footer>
+</body>
+</html>

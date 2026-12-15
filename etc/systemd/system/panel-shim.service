@@ -1,0 +1,9 @@
+[Unit]
+Description=Mojban Local Panel Shim (replaces dead kaveh panel)
+After=network.target
+[Service]
+ExecStart=/usr/bin/python3 /opt/ayob/sub/panel_shim.py
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

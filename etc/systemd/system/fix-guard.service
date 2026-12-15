@@ -1,0 +1,5 @@
+[Unit]
+Description=Mojban IG-fix persistence guard
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/ayob/scripts/fix_guard.py

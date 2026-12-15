@@ -1,0 +1,15 @@
+[Unit]
+Description=MojBan quota enforcer (fast auto-cutoff, 10s cycle)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/ayob/sub/quota_enforcer.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

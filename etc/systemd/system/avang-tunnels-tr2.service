@@ -1,0 +1,12 @@
+[Unit]
+Description=Avang carrier tr2 (4440 -> TR:9444 parallel)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/ssh -p 22 -nN -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes -i /root/.ssh/avang_rev -L 127.0.0.1:4440:127.0.0.1:9444 root@64.49.13.130
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

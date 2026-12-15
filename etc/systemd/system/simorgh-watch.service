@@ -1,0 +1,6 @@
+[Unit]
+Description=Simorgh phone-tunnel watchdog check
+
+[Service]
+Type=oneshot
+ExecStart=/opt/ayob/simorgh_watch.sh

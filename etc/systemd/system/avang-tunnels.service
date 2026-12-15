@@ -1,0 +1,11 @@
+[Unit]
+Description=Avong tunnels: TR carrier (4430) + FR carrier (4431 via TR) + mgmt (2201)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/ssh -p 22 -nN -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes -i /root/.ssh/avang_rev -L 127.0.0.1:4430:127.0.0.1:9444 -L 127.0.0.1:4431:167.104.216.15:443 -R 127.0.0.1:2201:127.0.0.1:22 root@64.49.13.130
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

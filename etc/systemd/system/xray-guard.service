@@ -1,0 +1,12 @@
+[Unit]
+Description=AYOB xray REALITY worker guard (hang auto-recovery)
+After=network-online.target xray.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/xray-guard.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

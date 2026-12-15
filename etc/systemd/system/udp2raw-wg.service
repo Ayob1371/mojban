@@ -1,0 +1,11 @@
+[Unit]
+Description=udp2raw client (127.0.0.1:51821 -> TR 38961)
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/udp2raw -c -l 127.0.0.1:51821 -r 64.49.13.130:38961 -k 209cfae6d364cd26967ee225 --raw-mode faketcp -a
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

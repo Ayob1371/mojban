@@ -1,0 +1,14 @@
+[Unit]
+Description=Mojban Telegram anti-abuse gate (trial verification)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tggate
+ExecStart=/usr/bin/python3 /opt/tggate/tg_gate.py run
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

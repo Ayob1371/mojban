@@ -1,0 +1,13 @@
+[Unit]
+Description=Mojban HTTPS TLS terminator (for xray 443 fallback)
+After=network.target avang-web.service
+Wants=avang-web.service
+
+[Service]
+ExecStart=/opt/node20/bin/node /opt/ayob/mojban_tls/tls.js
+Restart=always
+RestartSec=3
+User=root
+
+[Install]
+WantedBy=multi-user.target

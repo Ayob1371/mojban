@@ -1,0 +1,8 @@
+[Unit]
+Description=Mojban shop usage sync (vpn-panel -> shop DB usedBytes)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/avang/usage_sync.py

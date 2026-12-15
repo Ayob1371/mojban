@@ -1,0 +1,22 @@
+{
+  "app_db": "/opt/avang/data/app.db",
+  "token": "REDACTED",
+  "dest_tail": "REDACTED",
+  "dest_tails": [
+    "REDACTED"
+  ],
+  "dest_account": "REDACTED",
+  "melli_unit": "rial",
+  "window_hours": 24,
+  "port": 8787,
+  "trusted_senders": [
+    "REDACTED"
+  ],
+  "panel_url": "https://64.49.13.130:8443",
+  "panel_user": "REDACTED",
+  "panel_pass": "REDACTED",
+  "bridge_token": "REDACTED",
+  "rematch_hours": 24,
+  "rematch_secs": 90,
+  "grace_secs": 180
+}

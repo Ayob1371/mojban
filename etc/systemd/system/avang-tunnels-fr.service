@@ -1,0 +1,11 @@
+[Unit]
+Description=Avong FR carrier local forward (4431)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/ssh -p 22 -nN -o ServerAliveInterval=20 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes -i /root/.ssh/avang_fr_ir -L 127.0.0.1:4431:127.0.0.1:443 root@167.104.216.15
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

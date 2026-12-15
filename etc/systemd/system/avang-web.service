@@ -1,0 +1,26 @@
+[Unit]
+Description=Mojban Web Shop (Next.js standalone)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/avang
+Environment=PORT=80
+Environment=HOSTNAME=0.0.0.0
+Environment=NODE_ENV=production
+Environment=DATABASE_URL=file:/opt/avang/data/app.db
+Environment=AVANG_SECRET=REDACTED
+Environment=AVANG_GATEWAY_MODE=LIVE
+Environment=NEXT_PUBLIC_SITE_URL=https://mojban.ir
+Environment=PANEL_URL=https://127.0.0.1:18443
+Environment=PANEL_ADMIN_USER=REDACTED
+Environment=PANEL_ADMIN_PASS=REDACTED
+Environment=PUBLIC_SUB_BASE=https://mojban.ir
+Environment=AVANG_CARD_NUMBER=REDACTED
+Environment=AVANG_CARD_HOLDER=REDACTED
+Environment=AVANG_CARD_BANK=REDACTED
+ExecStart=/opt/node20/bin/node /opt/avang/server.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

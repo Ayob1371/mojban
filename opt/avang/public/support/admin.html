@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پشتیبانی — پنل مدیریت | موج‌بان</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--bg:#070b18;--card:#0d1226;--card2:#111731;--line:rgba(255,255,255,.09);--cy:#67e8f9;--fu:#e879f9;--vi:#a78bfa;--tx:#e7ecf7;--dim:rgba(231,236,247,.55);--ok:#34d399;--wn:#fbbf24;--rd:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:"Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 85% -50px,rgba(103,232,249,.09),transparent),radial-gradient(500px 300px at 10% 20%,rgba(232,121,249,.07),transparent);pointer-events:none}
+.wrap{max-width:880px;margin:0 auto;padding:20px 14px 70px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 6px;gap:10px;flex-wrap:wrap}
+header .t{font-size:clamp(17px,3.5vw,22px);font-weight:900;background:linear-gradient(90deg,#67e8f9,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+header .s{font-size:11.5px;color:var(--dim)}
+.live{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ok)}
+.live::before{content:"●";font-size:8px;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.3}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;text-align:center}
+.stat .n{font-size:20px;font-weight:900}
+.stat .l{font-size:10.5px;color:var(--dim)}
+.stat.hl .n{color:var(--fu)}
+.stat.cy .n{color:var(--cy)}
+.stat.ok .n{color:var(--ok)}
+.stat.wn .n{color:var(--wn)}
+.bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.fbtn{font-family:inherit;font-size:12px;font-weight:700;border-radius:10px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--dim)}
+.fbtn.on{color:var(--tx);border-color:rgba(103,232,249,.5);background:rgba(103,232,249,.1)}
+.bar input{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--tx);font-family:inherit;font-size:12.5px;padding:8px 12px;outline:none}
+.bar input:focus{border-color:rgba(103,232,249,.5)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.trow{display:flex;align-items:center;gap:11px;padding:12px 15px;border-bottom:1px solid var(--line);cursor:pointer;transition:.12s}
+.trow:hover{background:rgba(103,232,249,.05)}
+.trow:last-child{border-bottom:none}
+.trow .dot{width:8px;height:8px;border-radius:50%;background:var(--wn);flex-shrink:0;box-shadow:0 0 8px rgba(251,191,36,.6)}
+.trow .dot.ok{background:var(--ok);box-shadow:0 0 6px rgba(52,211,153,.5)}
+.trow .dot.dim{background:rgba(231,236,247,.2);box-shadow:none}
+.trow .mid{flex:1;min-width:0}
+.trow .subj{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .meta{font-size:11px;color:var(--dim);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.trow .meta b{color:var(--cy);font-weight:700}
+.st{font-size:10.5px;font-weight:800;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.st.OPEN{background:rgba(251,191,36,.14);color:var(--wn);border:1px solid rgba(251,191,36,.35)}
+.st.ANSWERED{background:rgba(52,211,153,.12);color:var(--ok);border:1px solid rgba(52,211,153,.35)}
+.st.CLOSED{background:rgba(231,236,247,.08);color:var(--dim);border:1px solid var(--line)}
+.nbdg{background:var(--fu);color:#1b0426;font-size:10.5px;font-weight:900;border-radius:20px;padding:1px 8px}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:36px 16px}
+.crumb{display:flex;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.crumb button{font-family:inherit;background:none;border:none;color:var(--cy);cursor:pointer;font-size:12.5px}
+.uprof{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;padding:10px 15px;border-bottom:1px dashed var(--line);font-size:11px;color:var(--dim)}
+.uprof div b{display:block;color:var(--tx);font-size:12px;font-weight:700;direction:ltr;text-align:right}
+#thread{max-height:min(52vh,460px);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mrow{display:flex;flex-direction:column;max-width:88%}
+.mrow .who2{font-size:10px;color:var(--dim);margin:0 4px 2px}
+.mrow .mb{padding:8px 13px;border-radius:13px;font-size:12.5px;white-space:pre-wrap;word-break:break-word}
+.mrow.USER{align-self:flex-start}
+.mrow.USER .mb{background:var(--card2);border:1px solid rgba(103,232,249,.16)}
+.mrow.ADMIN{align-self:flex-end}
+.mrow.ADMIN .mb{background:linear-gradient(135deg,rgba(52,211,153,.13),rgba(103,232,249,.10));border:1px solid rgba(52,211,153,.3)}
+.mrow.ADMIN .who2{text-align:left;margin-left:4px;color:var(--ok)}
+.mrow.AI .mb{background:rgba(167,139,250,.08);border:1px dashed rgba(167,139,250,.3);color:var(--dim);font-size:11.5px}
+.mrow.SYSTEM{align-self:center}
+.mrow.SYSTEM .mb{background:none;border:none;color:rgba(231,236,247,.35);font-size:10.5px}
+.mrow .tm{font-size:9.5px;color:rgba(231,236,247,.35);margin:2px 4px}
+.replybar{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.replybar textarea{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--tx);font-family:inherit;font-size:13px;padding:9px 12px;resize:none;height:46px;outline:none}
+.replybar textarea:focus{border-color:rgba(103,232,249,.5)}
+.actbar{display:flex;gap:8px;padding:10px 12px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.btn{font-family:inherit;font-weight:800;font-size:12.5px;border-radius:11px;padding:8px 15px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--tx)}
+.btn.prime{background:linear-gradient(135deg,#22d3ee,#a78bfa);border:none;color:#08101f}
+.btn.danger{border-color:rgba(248,113,113,.45);color:var(--rd)}
+.btn:disabled{opacity:.45;cursor:default}
+.backbtn{position:fixed;top:12px;left:12px;z-index:80;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:.15s}
+.backbtn:hover{border-color:rgba(103,232,249,.5);background:rgba(103,232,249,.08)}
+header{padding-top:40px}
+footer{text-align:center;color:rgba(231,236,247,.32);font-size:11px;padding:24px 0 8px}
+footer a{color:var(--cy);text-decoration:none;margin:0 8px}
+@media(max-width:480px){.mrow{max-width:94%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<button class="backbtn" onclick="if(history.length>1){history.back()}else{location.href='/'}" title="برگشت به پنل">↩ برگشت</button>
+<header>
+  <div>
+    <div class="t">🎫 پشتیبانی — پنل مدیریت موج‌بان</div>
+    <div class="s">مدیریت تیکت‌ها و پاسخ به کاربران</div>
+  </div>
+  <div class="live">زنده</div>
+</header>
+
+<div class="stats" id="stats">
+  <div class="stat wn"><div class="n" id="sOpen">—</div><div class="l">در انتظار پاسخ</div></div>
+  <div class="stat ok"><div class="n" id="sAns">—</div><div class="l">پاسخ داده‌شده</div></div>
+  <div class="stat cy"><div class="n" id="s24">—</div><div class="l">۲۴ ساعت اخیر</div></div>
+  <div class="stat cy"><div class="n" id="sTotal">—</div><div class="l">کل تیکت‌ها</div></div>
+  <div class="stat hl"><div class="n" id="sUnread">—</div><div class="l">پیام نخوانده</div></div>
+</div>
+
+<div id="listView">
+  <div class="bar">
+    <button class="fbtn on" data-f="" onclick="setFilter(this)">همه</button>
+    <button class="fbtn" data-f="OPEN" onclick="setFilter(this)">در انتظار</button>
+    <button class="fbtn" data-f="ANSWERED" onclick="setFilter(this)">پاسخ داده‌شده</button>
+    <button class="fbtn" data-f="CLOSED" onclick="setFilter(this)">بسته</button>
+    <input id="q" placeholder="جستجو: موضوع یا نام کاربری…" oninput="searchDebounced()">
+  </div>
+  <div class="card" id="rows"><div class="empty">در حال بارگذاری…</div></div>
+</div>
+
+<div id="threadView" class="card" hidden>
+  <div class="crumb">
+    <button onclick="backToList()">← بازگشت</button>
+    <b id="thSubject" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
+    <span class="st" id="thSt"></span>
+  </div>
+  <div class="uprof" id="uProf"></div>
+  <div id="thread"></div>
+  <div class="replybar">
+    <textarea id="replyText" placeholder="پاسخ به کاربر…" maxlength="4000"></textarea>
+    <button class="btn prime" onclick="sendReply()">ارسال پاسخ</button>
+  </div>
+  <div class="actbar">
+    <button class="btn danger" onclick="setStatus('CLOSED')">بستن تیکت</button>
+    <button class="btn" onclick="setStatus('OPEN')">بازگشایی</button>
+    <button class="btn" onclick="loadTicket(curId)" style="margin-inline-start:auto">🔄 بروزرسانی</button>
+  </div>
+</div>
+
+<footer><a href="/support/">پشتیبانی کاربران</a> · mojban.ir — موج‌بان</footer>
+</div>
+
+<script>
+var tk=[], filter='', search='', curId=null, me=null, debounceT=null;
+var $=function(id){return document.getElementById(id);};
+var ST={OPEN:'در انتظار پاسخ',ANSWERED:'پاسخ داده شد',CLOSED:'بسته شده'};
+var CAT={PAYMENT:'💳 پرداخت',SUBSCRIPTION:'🎫 اشتراک',CONNECTION:'📡 اتصال',REFUND:'↩️ برگشت وجه',ACCOUNT:'👤 حساب',OTHER:'❓ سایر'};
+var PR={LOW:'کم',NORMAL:'عادی',HIGH:'مهم',URGENT:'فوری'};
+
+fetch('/support/api/me').then(function(r){if(!r.ok)throw 0;return r.json();})
+.then(function(u){
+  if(u.role!=='ADMIN'){
+    document.body.innerHTML='<div class="wrap"><div class="empty card" style="margin-top:60px;padding:30px"><div style="font-size:34px">⛔</div>این بخش فقط برای مدیر سایت است.<br><br><a class="btn prime" style="text-decoration:none" href="/support/">صفحه پشتیبانی کاربران</a></div></div>';
+    return;
+  }
+  me=u; refresh(); setInterval(function(){ if(!document.hidden){refresh(); if(curId) loadTicket(curId);} }, 15000);
+})
+.catch(function(){ document.body.innerHTML='<div class="wrap"><div class="empty card" style="margin-top:60px;padding:30px">⛔ ابتدا با حساب مدیر وارد شوید.</div></div>'; });
+
+function fmt(n){try{return Number(n||0).toLocaleString('fa-IR');}catch(e){return n;}}
+function when(iso){if(!iso)return'';try{return new Date(iso).toLocaleString('fa-IR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){return iso;}}
+
+function refresh(){
+  var url='/support/api/admin/stats';
+  fetch(url).then(function(r){return r.json();}).then(function(s){
+    if(s.error) return;
+    $('sOpen').textContent=fmt(s.counts.OPEN);
+    $('sAns').textContent=fmt(s.counts.ANSWERED);
+    $('s24').textContent=fmt(s.last24h);
+    $('sTotal').textContent=fmt(s.total);
+    $('sUnread').textContent=fmt(s.unread);
+  }).catch(function(){});
+  var qs=[];
+  if(filter) qs.push('status='+filter);
+  if(search) qs.push('q='+encodeURIComponent(search));
+  qs.push('scope=all');
+  fetch('/support/api/tickets?'+qs.join('&')).then(function(r){return r.json();})
+  .then(function(d){ tk=d.tickets||[]; if(!$('threadView').hidden) return; renderList(); })
+  .catch(function(){});
+}
+function setFilter(btn){
+  filter=btn.getAttribute('data-f');
+  var b=document.querySelectorAll('.fbtn');
+  for(var i=0;i<b.length;i++)b[i].classList.remove('on');
+  btn.classList.add('on');
+  refresh();
+}
+function searchDebounced(){
+  clearTimeout(debounceT);
+  debounceT=setTimeout(function(){ search=$('q').value.trim(); refresh(); }, 350);
+}
+function renderList(){
+  var box=$('rows'); box.innerHTML='';
+  if(!tk.length){ box.innerHTML='<div class="empty">تیکتی یافت نشد ✅</div>'; return; }
+  tk.forEach(function(t){
+    var row=document.createElement('div'); row.className='trow';
+    var dot=document.createElement('span');
+    dot.className='dot'+(t.status==='ANSWERED'?' ok':(t.status==='CLOSED'?' dim':''));
+    var mid=document.createElement('div'); mid.className='mid';
+    var s1=document.createElement('div'); s1.className='subj'; s1.textContent=t.subject;
+    var s2=document.createElement('div'); s2.className='meta';
+    var u=document.createElement('b'); u.textContent=t.username||'?';
+    s2.appendChild(u);
+    var c=document.createElement('span'); c.textContent=(CAT[t.category]||t.category)+(t.priority&&t.priority!=='NORMAL'?' · '+PR[t.priority]:'');
+    s2.appendChild(c);
+    var d=document.createElement('span'); d.textContent=when(t.updatedAt);
+    s2.appendChild(d);
+    mid.appendChild(s1); mid.appendChild(s2);
+    var st=document.createElement('span'); st.className='st '+t.status; st.textContent=ST[t.status]||t.status;
+    row.appendChild(dot); row.appendChild(mid); row.appendChild(st);
+    if(t.unreadForAdmin){ var n=document.createElement('span'); n.className='nbdg'; n.textContent=t.unreadForAdmin; row.appendChild(n); }
+    row.onclick=function(){ loadTicket(t.id); };
+    box.appendChild(row);
+  });
+}
+function backToList(){ $('threadView').hidden=true; $('listView').style.display=''; curId=null; refresh(); }
+
+function loadTicket(id){
+  curId=id;
+  fetch('/support/api/tickets/'+id).then(function(r){return r.json();})
+  .then(function(d){
+    if(d.error){ alert(d.error); return; }
+    $('listView').style.display='none';
+    $('threadView').hidden=false;
+    $('thSubject').textContent=d.ticket.subject;
+    var st=$('thSt'); st.className='st '+d.ticket.status; st.textContent=ST[d.ticket.status]||d.ticket.status;
+    var p=$('uProf'); p.innerHTML='';
+    var u=d.user||{};
+    [['کاربر',u.username||'—'],['نام',(u.fullName||'—')],['تلگرام',(u.telegram||'—')],['کیف پول',fmt(u.walletToman)+' تومان'],['عضویت',when(u.createdAt)],['اهمیت',PR[d.ticket.priority]||d.ticket.priority],['دسته',CAT[d.ticket.category]||d.ticket.category]].forEach(function(it){
+      var div=document.createElement('div');
+      var l=document.createElement('span'); l.textContent=it[0];
+      var b=document.createElement('b'); b.textContent=it[1];
+      if(it[0]==='تلگرام') b.style.direction='ltr';
+      div.appendChild(l); div.appendChild(b); p.appendChild(div);
+    });
+    var th=$('thread'); th.innerHTML='';
+    var names={USER:'کاربر',ADMIN:'شما (پشتیبانی)',AI:'دستیار هوشمند (پیوست خودکار)',SYSTEM:''};
+    d.messages.forEach(function(m){
+      var cls=m.sender==='USER'?'USER':(m.sender==='ADMIN'?'ADMIN':(m.sender==='AI'?'AI':'SYSTEM'));
+      var row=document.createElement('div'); row.className='mrow '+cls;
+      if(cls!=='SYSTEM'){
+        var w=document.createElement('div'); w.className='who2'; w.textContent=names[m.sender];
+        row.appendChild(w);
+      }
+      var mb=document.createElement('div'); mb.className='mb'; mb.textContent=m.body;
+      row.appendChild(mb);
+      if(cls!=='SYSTEM'){
+        var tm=document.createElement('div'); tm.className='tm'; tm.textContent=when(m.createdAt);
+        row.appendChild(tm);
+      }
+      th.appendChild(row);
+    });
+    th.scrollTop=th.scrollHeight;
+  }).catch(function(){});
+}
+function sendReply(){
+  var t=$('replyText').value.trim();
+  if(!t||!curId)return;
+  fetch('/support/api/tickets/'+curId+'/reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body:t})})
+  .then(function(r){return r.json();})
+  .then(function(d){
+    if(d.error){alert(d.error);return;}
+    $('replyText').value='';
+    loadTicket(curId); refresh();
+  });
+}
+$('replyText').addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.ctrlKey){e.preventDefault();sendReply();}});
+function setStatus(s){
+  if(s==='CLOSED'&&!confirm('تیکت بسته شود؟'))return;
+  fetch('/support/api/tickets/'+curId+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:s})})
+  .then(function(r){return r.json();})
+  .then(function(d){ if(d.error){alert(d.error);return;} loadTicket(curId); refresh(); });
+}
+</script>
+
+<!-- مدیریت پلن‌ها (plans admin) -->
+<style>
+#pa-sec{max-width:880px;margin:18px auto 0;padding:0 14px}
+.pa-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.pa-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:4px}
+.pa-note{font-size:11px;color:var(--dim);margin-bottom:10px}
+.pa-btn{background:linear-gradient(135deg,#67e8f9,#a78bfa);color:#070b18;border:0;border-radius:10px;padding:8px 14px;font-weight:800;font-family:inherit;cursor:pointer;font-size:12.5px}
+.pa-ghost{background:transparent;color:var(--dim);border:1px solid var(--line)}
+.pa-mini{padding:4px 10px;font-size:11px}
+.pa-rd{background:transparent;color:var(--rd);border:1px solid rgba(248,113,113,.35)}
+.pa-gt{font-size:12px;font-weight:800;color:var(--cy);margin:10px 2px 6px}
+.pa-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 11px;margin-bottom:7px;flex-wrap:wrap}
+.pa-main b{font-size:13.5px}
+.pa-sub{display:block;font-size:11.5px;color:var(--dim)}
+.pa-badge{background:rgba(232,121,249,.14);color:var(--fu);border-radius:6px;padding:0 6px;font-weight:700}
+.pa-ops{display:flex;align-items:center;gap:6px}
+.pa-on{font-size:10.5px;border-radius:6px;padding:1px 7px;font-weight:700}
+.pa-on.on{color:var(--ok);border:1px solid rgba(52,211,153,.35)}
+.pa-on.off{color:var(--wn);border:1px solid rgba(251,191,36,.35)}
+.pa-t{font-weight:800;font-size:13px;margin:12px 0 8px;border-top:1px dashed var(--line);padding-top:10px}
+.pa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.pa-grid label,.pa-card label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--dim)}
+.pa-card input,.pa-card select,.pa-card textarea{background:var(--card2);border:1px solid var(--line);border-radius:9px;color:var(--tx);padding:7px 10px;font-family:inherit;font-size:13px;width:100%}
+.pa-feat{margin-top:8px}
+.pa-chk{flex-direction:row!important;align-items:center;gap:6px;margin-top:8px}
+.pa-chk input{width:auto}
+.pa-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.pa-msg{font-size:12px}
+.pa-msg.ok{color:var(--ok)} .pa-msg.err{color:var(--rd)}
+</style>
+<section id="pa-sec" hidden>
+ <div class="pa-card">
+  <div class="pa-h"><span>🧩 مدیریت پلن‌ها</span><button type="button" class="pa-btn pa-ghost pa-mini" id="pa-reload">↻ به‌روزرسانی</button></div>
+  <div class="pa-note">تغییرات بلافاصله در فروشگاه اعمال می‌شود — لیست پلن‌ها مستقیم از دیتابیس خوانده می‌شود.</div>
+  <div id="pa-list"><div class="pa-note">در حال بارگذاری…</div></div>
+  <form id="pa-form" autocomplete="off">
+   <div class="pa-t" id="pa-form-title">افزودن پلن جدید</div>
+   <div class="pa-grid">
+    <label>نوع پلن<select id="pa-kind"><option value="VOLUME">حجمی (بدون محدودیت زمانی)</option><option value="VIP">اختصاصی (روزانه)</option></select></label>
+    <label>نام پلن<input id="pa-name" maxlength="40" required placeholder="10 گیگابایت"></label>
+    <label data-vol>حجم (گیگابایت)<input id="pa-quota" type="number" min="1" max="10000" value="10"></label>
+    <label data-vip hidden>مدت (روز)<input id="pa-days" type="number" min="1" max="365" value="30"></label>
+    <label>تعداد دستگاه<input id="pa-dev" type="number" min="1" max="10" value="2"></label>
+    <label>قیمت (تومان)<input id="pa-price" type="number" min="1000" required placeholder="100000"></label>
+    <label>برچسب (اختیاری)<input id="pa-badge" maxlength="24" placeholder="پرفروش"></label>
+    <label>ترتیب نمایش (خالی = خودکار)<input id="pa-sort" type="number" placeholder="خودکار"></label>
+   </div>
+   <label class="pa-feat">امکانات (هر خط یک مورد)<textarea id="pa-feat" rows="4"></textarea></label>
+   <label class="pa-chk"><input type="checkbox" id="pa-active" checked> فعال در فروشگاه</label>
+   <div class="pa-row">
+    <button type="submit" class="pa-btn" id="pa-submit">➕ افزودن پلن</button>
+    <button type="button" class="pa-btn pa-ghost" id="pa-cancel" hidden>انصراف از ویرایش</button>
+    <span id="pa-msg" class="pa-msg"></span>
+   </div>
+  </form>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.getElementById('pa-sec'); if(!sec) return;
+  var editing=null;
+  var FEAT="بدون محدودیت زمانی — تا پایان حجم\nقابل استفاده روی همه دستگاه‌ها\nپشتیبانی داخل پنل\nقابلیت استفاده برای ۲ دستگاه هم‌زمان";
+  function $(id){return document.getElementById(id)}
+  function msg(t,ok){var m=$('pa-msg');m.textContent=t||'';m.className='pa-msg'+(ok?' ok':' err')}
+  function money(n){try{return Number(n).toLocaleString('fa-IR')}catch(e){return n}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  async function jpost(url,body){var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||('خطا '+r.status));return d}
+  async function load(){
+    try{
+      var me=await (await fetch('/support/api/me')).json();
+      var u=me.user||me;
+      if(u.role!=='ADMIN'){sec.hidden=true;return}
+      var d=await (await fetch('/support/api/admin/plans')).json();
+      render(d.plans||[]);
+      sec.hidden=false;
+    }catch(e){sec.hidden=true}
+  }
+  function render(ps){
+    var g={VOLUME:[],VIP:[]};
+    ps.forEach(function(p){(g[p.kind]||g.VOLUME).push(p)});
+    var h='';
+    [['VOLUME','پلن‌های حجمی'],['VIP','پلن‌های اختصاصی']].forEach(function(kv){
+      if(!g[kv[0]].length)return;
+      h+='<div class="pa-gt">'+kv[1]+'</div>';
+      g[kv[0]].forEach(function(p){
+        var size=(p.kind==='VOLUME')?(p.quotaGb+' گیگ'):(p.days+' روزه');
+        h+='<div class="pa-item" data-id="'+esc(p.id)+'">'
+          +'<div class="pa-main"><b>'+esc(p.name)+'</b><span class="pa-sub">'+esc(size)+' · '+p.devices+' دستگاه · '+money(p.priceToman)+' تومان'
+          +(p.badge?' · <span class="pa-badge">'+esc(p.badge)+'</span>':'')+'</span></div>'
+          +'<div class="pa-ops">'
+          +'<button type="button" class="pa-btn pa-mini" data-act="edit">ویرایش</button>'
+          +'<button type="button" class="pa-btn pa-mini pa-rd" data-act="del">حذف</button>'
+          +'<span class="pa-on '+(p.active?'on':'off')+'">'+(p.active?'فعال':'غیرفعال')+'</span>'
+          +'</div></div>';
+      });
+    });
+    $('pa-list').innerHTML=h||'<div class="pa-note">پلنی ثبت نشده است</div>';
+    Array.prototype.forEach.call($('pa-list').querySelectorAll('button'),function(b){
+      b.onclick=function(){
+        var id=b.closest('.pa-item').getAttribute('data-id');
+        var p=ps.find(function(x){return x.id===id});
+        if(!p)return;
+        if(b.getAttribute('data-act')==='edit')edit(p);else del(p);
+      };
+    });
+  }
+  function edit(p){
+    editing=p.id;
+    $('pa-form-title').textContent='ویرایش پلن: '+p.name;
+    $('pa-kind').value=p.kind;syncKind();
+    $('pa-name').value=p.name;
+    $('pa-quota').value=(p.quotaGb==null?'':p.quotaGb);
+    $('pa-days').value=(p.days==null?'':p.days);
+    $('pa-dev').value=p.devices;$('pa-price').value=p.priceToman;
+    $('pa-badge').value=p.badge||'';$('pa-sort').value=p.sortOrder;
+    var f=[];try{f=JSON.parse(p.features||'[]')}catch(e){}
+    $('pa-feat').value=f.join('\n');
+    $('pa-active').checked=!!p.active;
+    $('pa-submit').textContent='💾 ذخیره تغییرات';
+    $('pa-cancel').hidden=false;
+    msg('');
+    sec.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function resetForm(){
+    editing=null;$('pa-form').reset();$('pa-feat').value=FEAT;
+    $('pa-form-title').textContent='افزودن پلن جدید';
+    $('pa-submit').textContent='➕ افزودن پلن';
+    $('pa-cancel').hidden=true;msg('');syncKind();
+  }
+  function syncKind(){
+    var vip=$('pa-kind').value==='VIP';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-vol]'),function(el){el.hidden=vip});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-vip]'),function(el){el.hidden=!vip});
+  }
+  async function del(p){
+    if(!confirm('پلن «'+p.name+'» برای همیشه حذف شود؟'))return;
+    try{await jpost('/support/api/admin/plans/delete',{id:p.id});msg('حذف شد ✓',true);resetForm();load()}
+    catch(e){msg(e.message)}
+  }
+  $('pa-kind').onchange=syncKind;
+  $('pa-cancel').onclick=resetForm;
+  $('pa-reload').onclick=load;
+  $('pa-form').onsubmit=async function(ev){
+    ev.preventDefault();
+    var body={
+      kind:$('pa-kind').value, name:$('pa-name').value.trim(),
+      devices:+$('pa-dev').value||2, priceToman:+$('pa-price').value,
+      badge:$('pa-badge').value.trim(), active:$('pa-active').checked,
+      features:$('pa-feat').value.split('\n').map(function(s){return s.trim()}).filter(Boolean)
+    };
+    if(body.kind==='VOLUME'){body.quotaGb=+$('pa-quota').value}else{body.days=+$('pa-days').value}
+    if($('pa-sort').value!=='')body.sortOrder=+$('pa-sort').value;
+    try{
+      if(editing){body.id=editing;await jpost('/support/api/admin/plans/update',body);msg('ذخیره شد ✓',true)}
+      else{await jpost('/support/api/admin/plans',body);msg('پلن اضافه شد ✓',true)}
+      resetForm();load();
+    }catch(e){msg(e.message)}
+  };
+  $('pa-feat').value=FEAT;
+  load();
+})();
+</script>
+</body>
+</html>

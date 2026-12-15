@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>پشتیبانی موج‌بان | دستیار هوشمند و تیکت</title>
+<meta name="description" content="پشتیبانی موج‌بان: پاسخ فوری با دستیار هوشمند، ثبت تیکت و پیگیری آنلاین درخواست‌ها.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--bg:#070b18;--card:#0d1226;--card2:#111731;--line:rgba(255,255,255,.09);--cy:#67e8f9;--fu:#e879f9;--vi:#a78bfa;--tx:#e7ecf7;--dim:rgba(231,236,247,.55);--ok:#34d399;--wn:#fbbf24;--rd:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:"Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 85% -50px,rgba(103,232,249,.09),transparent),radial-gradient(500px 300px at 10% 20%,rgba(232,121,249,.07),transparent);pointer-events:none}
+.wrap{max-width:760px;margin:0 auto;padding:20px 14px 70px;position:relative}
+header{text-align:center;padding:18px 8px 8px}
+header .brand{font-size:12.5px;letter-spacing:1.5px;color:var(--cy);opacity:.85}
+header h1{font-size:clamp(21px,4.5vw,30px);font-weight:900;margin-top:4px;background:linear-gradient(90deg,#67e8f9,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--dim);font-size:12.5px;margin-top:4px}
+.who{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:14px 0;font-size:12.5px;flex-wrap:wrap}
+.who b{color:var(--cy)}
+.who .wal{color:var(--dim)}.who .wal b{color:var(--ok)}
+.tabs{display:flex;gap:8px;margin:16px 0 12px}
+.tabs button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:13px;padding:11px 8px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:.15s;position:relative}
+.tabs button.on{color:var(--tx);border-color:rgba(103,232,249,.45);background:linear-gradient(180deg,rgba(103,232,249,.10),rgba(13,18,38,.6))}
+.tabs button .bdg{position:absolute;top:-6px;left:10px;background:var(--fu);color:#1b0426;font-size:10.5px;font-weight:900;border-radius:20px;padding:1px 7px;min-width:19px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+/* chat */
+.chatbox{display:flex;flex-direction:column;height:min(58vh,470px)}
+.chathead{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);background:rgba(103,232,249,.05)}
+.chathead .av{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#67e8f9,#e879f9);display:flex;align-items:center;justify-content:center;font-size:17px}
+.chathead .t{font-weight:800;font-size:13.5px}
+.chathead .s{font-size:11px;color:var(--ok)}
+.chathead .s::before{content:"●";margin-left:4px;font-size:9px}
+#chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:9px 13px;border-radius:14px;font-size:13px;white-space:pre-wrap;word-break:break-word;animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.msg.ai{align-self:flex-start;background:var(--card2);border:1px solid rgba(103,232,249,.18);border-top-right-radius:4px}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,rgba(103,232,249,.16),rgba(167,139,250,.14));border:1px solid rgba(167,139,250,.3);border-top-left-radius:4px}
+.msg.typing{color:var(--dim);font-size:12px;align-self:flex-start;background:var(--card2);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 10px}
+.chip{background:rgba(103,232,249,.08);border:1px solid rgba(103,232,249,.28);color:var(--cy);border-radius:20px;padding:5px 12px;font-size:11.5px;font-family:inherit;cursor:pointer;transition:.15s}
+.chip:hover{background:rgba(103,232,249,.18)}
+.solve{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 14px;border-top:1px dashed var(--line);font-size:12px;color:var(--dim)}
+.solve button{font-family:inherit;font-size:11.5px;font-weight:700;border-radius:9px;padding:6px 12px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--tx)}
+.solve .yes{border-color:rgba(52,211,153,.5);color:var(--ok)}
+.solve .no{border-color:rgba(232,121,249,.5);color:var(--fu)}
+.askbar{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+.askbar textarea{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--tx);font-family:inherit;font-size:13px;padding:9px 12px;resize:none;height:44px;max-height:110px;outline:none}
+.askbar textarea:focus{border-color:rgba(103,232,249,.5)}
+.askbar button{background:linear-gradient(135deg,#22d3ee,#a78bfa);border:none;border-radius:12px;color:#08101f;font-weight:900;font-size:13px;padding:0 18px;cursor:pointer;font-family:inherit}
+.askbar button:disabled{opacity:.5;cursor:default}
+/* tickets */
+.sect{padding:13px 15px}
+.btn{font-family:inherit;font-weight:800;font-size:13px;border-radius:12px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--tx);transition:.15s}
+.btn.prime{background:linear-gradient(135deg,#22d3ee,#a78bfa);border:none;color:#08101f}
+.btn.danger{border-color:rgba(248,113,113,.45);color:var(--rd)}
+.btn.ghost{color:var(--dim)}
+.btn:disabled{opacity:.45;cursor:default}
+.trow{display:flex;align-items:center;gap:11px;padding:12px 15px;border-bottom:1px solid var(--line);cursor:pointer;transition:.12s}
+.trow:hover{background:rgba(103,232,249,.05)}
+.trow:last-child{border-bottom:none}
+.trow .dot{width:8px;height:8px;border-radius:50%;background:var(--cy);flex-shrink:0;box-shadow:0 0 8px rgba(103,232,249,.7)}
+.trow .dot.dim{background:rgba(231,236,247,.2);box-shadow:none}
+.trow .mid{flex:1;min-width:0}
+.trow .subj{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .meta{font-size:11px;color:var(--dim);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.st{font-size:10.5px;font-weight:800;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.st.OPEN{background:rgba(251,191,36,.14);color:var(--wn);border:1px solid rgba(251,191,36,.35)}
+.st.ANSWERED{background:rgba(52,211,153,.12);color:var(--ok);border:1px solid rgba(52,211,153,.35)}
+.st.CLOSED{background:rgba(231,236,247,.08);color:var(--dim);border:1px solid var(--line)}
+.nbdg{background:var(--fu);color:#1b0426;font-size:10.5px;font-weight:900;border-radius:20px;padding:1px 8px}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:36px 16px}
+.empty .big{font-size:34px;margin-bottom:8px}
+/* thread */
+.crumb{display:flex;align-items:center;gap:8px;padding:11px 15px;border-bottom:1px solid var(--line);font-size:12.5px}
+.crumb button{font-family:inherit;background:none;border:none;color:var(--cy);cursor:pointer;font-size:12.5px}
+.thinfo{padding:10px 15px;border-bottom:1px dashed var(--line);font-size:11.5px;color:var(--dim);display:flex;gap:12px;flex-wrap:wrap}
+.thinfo b{color:var(--tx)}
+#thread{max-height:min(48vh,420px);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mrow{display:flex;flex-direction:column;max-width:88%}
+.mrow .who2{font-size:10px;color:var(--dim);margin:0 4px 2px}
+.mrow .mb{padding:8px 13px;border-radius:13px;font-size:12.5px;white-space:pre-wrap;word-break:break-word}
+.mrow.USER{align-self:flex-start}
+.mrow.USER .mb{background:var(--card2);border:1px solid rgba(103,232,249,.16)}
+.mrow.USER .who2{margin-right:4px}
+.mrow.ADMIN{align-self:flex-end}
+.mrow.ADMIN .mb{background:linear-gradient(135deg,rgba(52,211,153,.13),rgba(103,232,249,.10));border:1px solid rgba(52,211,153,.3)}
+.mrow.ADMIN .who2{text-align:left;margin-left:4px;color:var(--ok)}
+.mrow.AI .mb{background:rgba(167,139,250,.08);border:1px dashed rgba(167,139,250,.3);color:var(--dim);font-size:11.5px}
+.mrow.SYSTEM{align-self:center}
+.mrow.SYSTEM .mb{background:none;border:none;color:rgba(231,236,247,.35);font-size:10.5px}
+.mrow .tm{font-size:9.5px;color:rgba(231,236,247,.35);margin:2px 4px}
+.replybar{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.replybar textarea{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--tx);font-family:inherit;font-size:13px;padding:9px 12px;resize:none;height:46px;outline:none}
+.replybar textarea:focus{border-color:rgba(103,232,249,.5)}
+/* form */
+.fgrid{display:grid;gap:11px}
+.fgrid label{font-size:12px;color:var(--dim);display:block;margin-bottom:5px}
+.fgrid input,.fgrid select,.fgrid textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:11px;color:var(--tx);font-family:inherit;font-size:13px;padding:9px 12px;outline:none}
+.fgrid input:focus,.fgrid select:focus,.fgrid textarea:focus{border-color:rgba(103,232,249,.5)}
+.fgrid textarea{resize:vertical;min-height:110px}
+.prio{display:flex;gap:7px}
+.prio button{flex:1;font-family:inherit;font-size:12px;font-weight:700;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
+.prio button.on{color:var(--tx);border-color:rgba(103,232,249,.5);background:rgba(103,232,249,.09)}
+.aiatt{background:rgba(167,139,250,.07);border:1px dashed rgba(167,139,250,.35);border-radius:11px;padding:9px 12px;font-size:11.5px;color:#d9c9ff;display:flex;align-items:center;gap:8px}
+.aiatt input{width:auto}
+.err{background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.35);color:#ffb4b4;border-radius:11px;padding:9px 13px;font-size:12px;display:none}
+.okbar{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#a7f3d0;border-radius:11px;padding:9px 13px;font-size:12px;display:none}
+footer{text-align:center;color:rgba(231,236,247,.32);font-size:11px;padding:26px 0 8px}
+footer a{color:var(--cy);text-decoration:none;margin:0 8px}
+.muted{color:var(--dim);font-size:11.5px;margin-top:8px}
+.backbtn{position:fixed;top:12px;left:12px;z-index:80;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:.15s}
+.backbtn:hover{border-color:rgba(103,232,249,.5);background:rgba(103,232,249,.08)}
+header{padding-top:44px}
+@media(max-width:480px){.who{font-size:11.5px}.chatbox{height:min(62vh,460px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<button class="backbtn" onclick="if(history.length>1){history.back()}else{location.href='/'}" title="برگشت به صفحه قبل">↩ برگشت</button>
+<header>
+  <div class="brand">MOJBAN · موج‌بان</div>
+  <h1>پشتیبانی موج‌بان</h1>
+  <p>اول از دستیار هوشمند بپرس؛ اگر حل نشد، تیکت بزن 🎫</p>
+</header>
+
+<div class="who" id="who">در حال بارگذاری…</div>
+
+<nav class="tabs">
+  <button id="tabai" class="on" onclick="showTab('ai')">🤖 دستیار هوشمند</button>
+  <button id="tabtk" onclick="showTab('tk')">🎫 تیکت‌های من<span class="bdg" id="tkbadge" hidden>0</span></button>
+</nav>
+
+<!-- ============ ASSISTANT TAB ============ -->
+<section id="v-ai">
+  <div class="card">
+    <div class="chathead">
+      <div class="av">🤖</div>
+      <div>
+        <div class="t">دستیار هوشمند موج‌بان</div>
+        <div class="s">آنلاین — پاسخ فوری</div>
+      </div>
+    </div>
+    <div id="chat"></div>
+    <div class="chips" id="chips"></div>
+    <div class="solve" id="solvebar" hidden>
+      <span>آیا مشکل حل شد؟</span>
+      <button class="yes" onclick="solved(true)">بله، ممنون ✅</button>
+      <button class="no" onclick="solved(false)">نه، تیکت می‌زنم 🎫</button>
+    </div>
+    <div class="askbar">
+      <textarea id="aiInput" placeholder="سوالت را بنویس…" rows="1"></textarea>
+      <button id="aiSend" onclick="askAI()">ارسال</button>
+    </div>
+  </div>
+  <div class="muted">دستیار با اطلاعات زندهٔ حسابت جواب می‌دهد: موجودی، اشتراک‌ها، وضعیت واریز و تیکت‌ها. اگر جواب نداد، گفتگو خودکار به اپراتور انسانی ارجاع می‌شود.</div>
+</section>
+
+<!-- ============ TICKETS TAB ============ -->
+<section id="v-tk" hidden>
+  <!-- list -->
+  <div id="tkList">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px">
+      <div style="font-size:14px;font-weight:800">تیکت‌های من</div>
+      <button class="btn prime" onclick="newTicketForm()">＋ تیکت جدید</button>
+    </div>
+    <div class="card" id="tkRows"><div class="empty">در حال بارگذاری…</div></div>
+  </div>
+  <!-- form -->
+  <div id="tkForm" class="card" hidden>
+    <div class="crumb"><button onclick="tkListView()">← بازگشت به لیست</button></div>
+    <div class="sect">
+      <div class="fgrid">
+        <div id="tkErr" class="err"></div>
+        <div id="aiAttach" class="aiatt" hidden>
+          <input type="checkbox" id="aiChk" checked>
+          <span>💬 گفتگوی من با دستیار هوشمند به‌صورت خودکار پیوست شود (به اپراتور کمک می‌کند)</span>
+        </div>
+        <div>
+          <label>موضوع تیکت</label>
+          <input id="fSubject" maxlength="120" placeholder="مثلاً: شارژ کیف پول اعمال نشده">
+        </div>
+        <div>
+          <label>دسته‌بندی</label>
+          <select id="fCat">
+            <option value="PAYMENT">💳 پرداخت و شارژ کیف پول</option>
+            <option value="SUBSCRIPTION">🎫 اشتراک و پلن‌ها</option>
+            <option value="CONNECTION">📡 اتصال و کیفیت سرویس</option>
+            <option value="REFUND">↩️ برگشت وجه</option>
+            <option value="ACCOUNT">👤 حساب کاربری</option>
+            <option value="OTHER">❓ سایر</option>
+          </select>
+        </div>
+        <div>
+          <label>اهمیت</label>
+          <div class="prio" id="fPrio">
+            <button data-p="LOW" onclick="pickPrio(this)">کم</button>
+            <button data-p="NORMAL" class="on" onclick="pickPrio(this)">عادی</button>
+            <button data-p="HIGH" onclick="pickPrio(this)">مهم</button>
+            <button data-p="URGENT" onclick="pickPrio(this)">فوری</button>
+          </div>
+        </div>
+        <div>
+          <label>توضیحات</label>
+          <textarea id="fBody" maxlength="4000" placeholder="مشکلت را کامل توضیح بده؛ اگر مبلغ، تاریخ یا شماره سفارش داری حتماً بنویس."></textarea>
+        </div>
+        <button class="btn prime" id="tkSubmit" onclick="submitTicket()">ارسال تیکت</button>
+      </div>
+    </div>
+  </div>
+  <!-- thread -->
+  <div id="tkThread" class="card" hidden>
+    <div class="crumb"><button onclick="tkListView()">← بازگشت به لیست</button><b id="thSubject" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b></div>
+    <div class="thinfo" id="thInfo"></div>
+    <div id="thread"></div>
+    <div class="replybar" id="replyBar">
+      <textarea id="replyText" placeholder="پاسخ خود را بنویس…" maxlength="4000"></textarea>
+      <button class="btn prime" onclick="sendReply()">ارسال</button>
+    </div>
+    <div class="solve" id="closeBar">
+      <span>مشکلت حل شد؟</span>
+      <button class="yes" onclick="closeTicket()">بستن تیکت ✅</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <nav><a href="/">خانه</a><a href="/plans.html">پلن‌ها</a><a href="/faq.html">سوالات متداول</a><a href="/guide.html">راهنمای اتصال</a></nav>
+  <div style="margin-top:8px">mojban.ir — موج‌بان</div>
+</footer>
+</div>
+
+<script>
+var ME = null, aiLog = [], tkCache = [], curTicket = null, aiBusy = false, pollTimer = null;
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- boot ---------- */
+fetch('/support/api/me').then(function(r){ if(!r.ok) throw 0; return r.json(); })
+.then(function(u){ ME = u; paintWho(); bootAI(); refreshTickets(); })
+.catch(function(){
+  document.body.innerHTML = '<div class="wrap"><div class="card sect empty" style="margin-top:60px"><div class="big">🔐</div>برای استفاده از پشتیبانی ابتدا وارد حساب کاربری شوید.<br><br><a class="btn prime" style="text-decoration:none" href="/">ورود به موج‌بان</a></div></div>';
+});
+
+function paintWho(){
+  $('who').innerHTML = '';
+  var a = document.createElement('span');
+  a.innerHTML = 'سلام <b></b> 👋';
+  a.querySelector('b').textContent = ME.fullName || ME.username;
+  var b = document.createElement('span');
+  b.className = 'wal';
+  b.innerHTML = 'موجودی کیف پول: <b></b> تومان';
+  b.querySelector('b').textContent = fmt(ME.walletToman);
+  $('who').appendChild(a); $('who').appendChild(b);
+}
+function fmt(n){ try{ return Number(n||0).toLocaleString('fa-IR'); }catch(e){ return n; } }
+function esc(s){ return String(s||''); }
+function when(iso){
+  if(!iso) return '';
+  try{ var d = new Date(iso); return d.toLocaleString('fa-IR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return iso; }
+}
+
+/* ---------- tabs ---------- */
+function showTab(t){
+  $('tabai').classList.toggle('on', t==='ai');
+  $('tabtk').classList.toggle('on', t==='tk');
+  $('v-ai').hidden = t!=='ai';
+  $('v-tk').hidden = t!=='tk';
+  if(t==='tk') refreshTickets();
+  else bootAI();
+}
+
+/* ---------- assistant ---------- */
+var QUICK = ['چطور کیف پول شارژ کنم؟','پلن‌ها و قیمت‌ها؟','کانفیگ‌های فعال کجاست؟','آخرین واریزم چه وضعیتی دارد؟','موجودی من چقدره؟','تمدید اشتراک','وصل نمیشم','برگشت وجه','اپراتور انسانی'];
+var bootDone = false;
+function bootAI(){
+  if(bootDone) return; bootDone = true;
+  addMsg('ai', 'سلام! 👋 من دستیار هوشمند موج‌بانم — با اطلاعات زندهٔ حسابت جواب می‌دهم.\n\n• موجودی کیف پول و وضعیت آخرین واریزت را زنده می‌گویم\n• کانفیگ‌های فعال و راهنمای اتصال\n• پلن‌ها، قیمت‌ها و تمدید\n\nاگر جوابمو نگرفتی، گفتگو را با یک کلیک به اپراتور انسانی می‌فرستم.');
+  paintChips(QUICK);
+}
+function addMsg(kind, text){
+  var m = document.createElement('div');
+  m.className = 'msg ' + kind;
+  m.textContent = text;
+  $('chat').appendChild(m);
+  $('chat').scrollTop = $('chat').scrollHeight;
+  return m;
+}
+function paintChips(list){
+  var c = $('chips'); c.innerHTML = '';
+  (list||[]).forEach(function(q){
+    var b = document.createElement('button');
+    b.className = 'chip'; b.textContent = q;
+    b.onclick = function(){ $('aiInput').value = q; askAI(); };
+    c.appendChild(b);
+  });
+}
+function askAI(){
+  if(aiBusy) return;
+  var t = $('aiInput').value.trim();
+  if(!t) return;
+  $('aiInput').value = '';
+  addMsg('me', t);
+  aiLog.push({r:'u', t:t});
+  aiBusy = true; $('aiSend').disabled = true;
+  var typing = addMsg('typing', 'دستیار در حال نوشتن…');
+  fetch('/support/api/assistant', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({message:t, history:aiLog.slice(-10)})})
+  .then(function(r){ return r.json(); })
+  .then(function(res){
+    typing.remove();
+    if(res.error){ addMsg('ai', '⚠️ ' + res.error); return; }
+    addMsg('ai', res.text);
+    aiLog.push({r:'a', t:res.text});
+    $('solvebar').hidden = (res.mode === 'greet');
+    if(res.mode === 'escalate'){
+      pendingEscalate = {subject: lastUserText() || 'درخواست پشتیبانی', cat: 'OTHER'};
+      paintChips([]);
+      showEscalateBar();
+    } else if(res.mode === 'suggest'){
+      paintChips(res.suggestions || QUICK);
+      $('solvebar').hidden = true;
+    } else {
+      var extra = [];
+      if(res.suggestions) extra = res.suggestions;
+      paintChips(extra.length ? extra : QUICK);
+      if(res.topic === 'plans') lastCat = 'SUBSCRIPTION';
+      else if(['topup','c2c','tomanrial','gateway','crypto','buywallet','receipt'].indexOf(res.topic)>=0) lastCat = 'PAYMENT';
+      else if(['refund'].indexOf(res.topic)>=0) lastCat = 'REFUND';
+      else if(['connect','speed','notwork','locations'].indexOf(res.topic)>=0) lastCat = 'CONNECTION';
+      else if(['forgot','banned','phonechange'].indexOf(res.topic)>=0) lastCat = 'ACCOUNT';
+      else if(['buy','plans','trial','vip','renew','multisub','myquota'].indexOf(res.topic)>=0) lastCat = 'SUBSCRIPTION';
+    }
+  })
+  .catch(function(){ typing.remove(); addMsg('ai', '⚠️ خطای شبکه؛ دوباره تلاش کن.'); })
+  .finally(function(){ aiBusy = false; $('aiSend').disabled = false; $('aiInput').focus(); });
+}
+function lastUserText(){
+  var esc = /^(اپراتور انسانی|اپراتور|انسانی|اپراتور انسانی میخوام)$/i;
+  var first = '';
+  for(var i=0;i<aiLog.length;i++){
+    if(aiLog[i].r==='u'){
+      var t = aiLog[i].t.trim();
+      if(t && !esc.test(t) && !first) first = t;
+    }
+  }
+  if(first) return first.slice(0,80);
+  for(var j=aiLog.length-1;j>=0;j--){ if(aiLog[j].r==='u') return aiLog[j].t.slice(0,80); }
+  return '';
+}
+var lastCat = 'OTHER', pendingEscalate = null;
+function showEscalateBar(){
+  var bar = $('solvebar');
+  bar.hidden = false;
+  bar.innerHTML = '<span>می‌خوای مستقیم با اپراتور صحبت کنی؟</span>';
+  var b = document.createElement('button');
+  b.className = 'no';
+  b.textContent = '🎫 تیکت به پشتیبانی انسانی';
+  b.onclick = function(){ escalate(); };
+  bar.appendChild(b);
+}
+function solved(yes){
+  if(yes){ addMsg('ai', 'خوشحالم که حل شد! 🌹 اگر باز هم سوالی داشتی همین‌جام.'); $('solvebar').hidden = true; }
+  else escalate();
+}
+function escalate(){
+  $('solvebar').hidden = true;
+  showTab('tk');
+  setTimeout(function(){ newTicketForm(true); }, 60);
+  var sub = (lastUserText() || 'درخواست پشتیبانی از دستیار').slice(0,90);
+  $('fSubject').value = sub;
+  $('fCat').value = lastCat || 'OTHER';
+  $('fBody').placeholder = 'توضیح بده مشکل چی بود تا اپراتور سریع‌تر کمکت کنه… (گفتگو با دستیار خودکار پیوست می‌شود)';
+  $('aiAttach').hidden = aiLog.length === 0;
+}
+$('aiInput').addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); askAI(); }
+});
+
+/* ---------- tickets list ---------- */
+var ST = {OPEN:'در انتظار پاسخ', ANSWERED:'پاسخ داده شد', CLOSED:'بسته شده'};
+var CAT = {PAYMENT:'💳 پرداخت', SUBSCRIPTION:'🎫 اشتراک', CONNECTION:'📡 اتصال', REFUND:'↩️ برگشت وجه', ACCOUNT:'👤 حساب', OTHER:'❓ سایر'};
+function refreshTickets(){
+  fetch('/support/api/tickets').then(function(r){ return r.json(); })
+  .then(function(d){
+    tkCache = d.tickets || [];
+    var unread = 0;
+    tkCache.forEach(function(t){ unread += (t.unreadForUser||0); });
+    var bd = $('tkbadge');
+    bd.hidden = unread === 0; bd.textContent = unread;
+    if($('v-tk').hidden) return;
+    renderTkList();
+  }).catch(function(){});
+}
+function renderTkList(){
+  var box = $('tkRows'); box.innerHTML = '';
+  if(!tkCache.length){
+    box.innerHTML = '<div class="empty"><div class="big">🎫</div>هنوز تیکتی نداری.<br>اول از دستیار هوشمند بپرس؛ اگر حل نشد تیکت بزن.</div>';
+    return;
+  }
+  tkCache.forEach(function(t){
+    var row = document.createElement('div');
+    row.className = 'trow';
+    var dot = document.createElement('span');
+    dot.className = 'dot' + (t.status==='CLOSED' ? ' dim' : '');
+    var mid = document.createElement('div'); mid.className='mid';
+    var s1 = document.createElement('div'); s1.className='subj'; s1.textContent = t.subject;
+    var s2 = document.createElement('div'); s2.className='meta';
+    s2.innerHTML = '<span></span><span></span><span></span>';
+    s2.children[0].textContent = CAT[t.category]||t.category;
+    s2.children[1].textContent = when(t.updatedAt);
+    s2.children[2].textContent = ST[t.status]||t.status;
+    mid.appendChild(s1); mid.appendChild(s2);
+    var st = document.createElement('span'); st.className='st '+t.status; st.textContent = ST[t.status]||t.status;
+    row.appendChild(dot); row.appendChild(mid); row.appendChild(st);
+    if(t.unreadForUser){ var n=document.createElement('span'); n.className='nbdg'; n.textContent=t.unreadForUser; row.appendChild(n); }
+    row.onclick = function(){ openTicket(t.id); };
+    box.appendChild(row);
+  });
+}
+
+/* ---------- ticket form ---------- */
+var curPrio = 'NORMAL';
+function pickPrio(btn){
+  curPrio = btn.getAttribute('data-p');
+  var bs = $('fPrio').children;
+  for(var i=0;i<bs.length;i++) bs[i].classList.remove('on');
+  btn.classList.add('on');
+}
+function newTicketForm(keepEsc){
+  $('tkList').hidden = true; $('tkThread').hidden = true; $('tkForm').hidden = false;
+  if(!keepEsc){
+    $('fSubject').value = ''; $('fBody').value = ''; $('fCat').value = 'OTHER';
+    $('aiAttach').hidden = true;
+    pendingEscalate = null;
+  } else {
+    $('aiAttach').hidden = aiLog.length === 0;
+  }
+  $('tkErr').style.display = 'none';
+}
+function tkListView(){
+  $('tkForm').hidden = true; $('tkThread').hidden = true; $('tkList').hidden = false;
+  refreshTickets();
+}
+function submitTicket(){
+  var subject = $('fSubject').value.trim(), body = $('fBody').value.trim();
+  var err = $('tkErr');
+  if(!subject || !body){
+    err.textContent = 'موضوع و توضیحات را کامل پر کن.';
+    err.style.display = 'block'; return;
+  }
+  $('tkSubmit').disabled = true; err.style.display = 'none';
+  fetch('/support/api/tickets', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      subject: subject, body: body, category: $('fCat').value, priority: curPrio,
+      aiLog: (!$('aiAttach').hidden && $('aiChk').checked) ? aiLog.slice(-12) : null
+    })})
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if(d.error){ err.textContent = d.error; err.style.display='block'; return; }
+    aiLog = [];
+    openTicket(d.id);
+  })
+  .catch(function(){ err.textContent='خطای شبکه؛ دوباره تلاش کن.'; err.style.display='block'; })
+  .finally(function(){ $('tkSubmit').disabled = false; });
+}
+
+/* ---------- thread ---------- */
+function openTicket(id){
+  $('tkList').hidden = true; $('tkForm').hidden = true; $('tkThread').hidden = false;
+  $('thread').innerHTML = '<div class="empty">در حال بارگذاری…</div>';
+  fetch('/support/api/tickets/' + id).then(function(r){ return r.json(); })
+  .then(function(d){
+    if(d.error){ $('thread').innerHTML=''; addThreadSys(d.error); return; }
+    curTicket = d;
+    $('thSubject').textContent = d.ticket.subject;
+    var info = $('thInfo'); info.innerHTML='';
+    [['دسته', CAT[d.ticket.category]||d.ticket.category], ['وضعیت', ST[d.ticket.status]||d.ticket.status], ['ثبت', when(d.ticket.createdAt)]].forEach(function(p){
+      var s = document.createElement('span');
+      var b = document.createElement('b'); b.textContent = p[1];
+      s.appendChild(document.createTextNode(p[0] + ': '));
+      s.appendChild(b); info.appendChild(s);
+    });
+    var th = $('thread'); th.innerHTML='';
+    var names = {USER:'شما', ADMIN:'پشتیبانی موج‌بان', AI:'دستیار هوشمند (پیوست)', SYSTEM:''};
+    d.messages.forEach(function(m){
+      var row = document.createElement('div');
+      var cls = m.sender==='USER' ? 'USER' : (m.sender==='ADMIN' ? 'ADMIN' : (m.sender==='AI' ? 'AI' : 'SYSTEM'));
+      row.className = 'mrow ' + cls;
+      if(cls !== 'SYSTEM'){
+        var w = document.createElement('div'); w.className='who2'; w.textContent = names[m.sender];
+        row.appendChild(w);
+      }
+      var mb = document.createElement('div'); mb.className='mb'; mb.textContent = m.body;
+      row.appendChild(mb);
+      if(cls !== 'SYSTEM'){
+        var tm = document.createElement('div'); tm.className='tm'; tm.textContent = when(m.createdAt);
+        row.appendChild(tm);
+      }
+      th.appendChild(row);
+    });
+    th.scrollTop = th.scrollHeight;
+    var closed = d.ticket.status === 'CLOSED';
+    $('replyBar').style.display = closed ? 'none' : 'flex';
+    $('closeBar').style.display = closed ? 'none' : 'flex';
+    refreshTickets();
+  }).catch(function(){ $('thread').innerHTML=''; addThreadSys('خطای شبکه'); });
+}
+function addThreadSys(t){
+  var row = document.createElement('div'); row.className='mrow SYSTEM';
+  var mb = document.createElement('div'); mb.className='mb'; mb.textContent = t;
+  row.appendChild(mb); $('thread').appendChild(row);
+}
+function sendReply(){
+  var t = $('replyText').value.trim();
+  if(!t || !curTicket) return;
+  fetch('/support/api/tickets/' + curTicket.ticket.id + '/reply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({body:t})})
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if(d.error){ alert(d.error); return; }
+    $('replyText').value = '';
+    openTicket(curTicket.ticket.id);
+  });
+}
+$('replyText').addEventListener('keydown', function(e){
+  if(e.key==='Enter' && !e.ctrlKey){ e.preventDefault(); sendReply(); }
+});
+function closeTicket(){
+  if(!curTicket || !confirm('تیکت را می‌بندی؟')) return;
+  fetch('/support/api/tickets/' + curTicket.ticket.id + '/status', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({status:'CLOSED'})})
+  .then(function(r){ return r.json(); })
+  .then(function(d){ if(d.error){ alert(d.error); return; } openTicket(curTicket.ticket.id); });
+}
+
+/* ---------- polling ---------- */
+setInterval(function(){ if(!document.hidden && ME) refreshTickets(); }, 20000);
+</script>
+</body>
+</html>

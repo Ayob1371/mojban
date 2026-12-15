@@ -1,0 +1,12 @@
+[Unit]
+Description=Avang carrier watchdog (parallel tunnel health)
+After=network-online.target avang-tunnels.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/sbin/carrier-watch.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

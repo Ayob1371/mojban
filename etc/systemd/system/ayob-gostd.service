@@ -1,0 +1,13 @@
+[Unit]
+Description=AYOB Gost Tunnel Client (4432 -> relay+tls -> TR:8444 -> 127.0.0.1:443)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/gost -L tcp://127.0.0.1:4432/127.0.0.1:443 -F relay+tls://ayobgost:REDACTED@64.49.13.130:8444
+Restart=always
+RestartSec=2
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

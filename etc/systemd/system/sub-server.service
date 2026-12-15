@@ -1,0 +1,9 @@
+[Unit]
+Description=Mojban Subscription Server (127.0.0.1:8077)
+After=network.target
+[Service]
+ExecStart=/usr/bin/python3 /opt/ayob/sub/sub_server.py
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target
